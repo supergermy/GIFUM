@@ -1,0 +1,52 @@
+project:
+  seed: 42
+
+wandb:
+  enabled: false
+  project: gifum-ipa
+  run_name: pretrain-${now:%Y-%m-%d-%H-%M-%S}
+
+data:
+  # Set these three paths before training.
+  train_data_dir: ""
+  val_data_dir: ""
+  index_parquet_path: ""
+
+  num_workers: 4
+  preprocess_workers: 4
+  pin_memory: true
+
+training:
+  epochs: 20
+  batch_size: 256
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-2
+  grad_clip_norm: 1.0
+  shuffle: true
+  checkpoint_dir: ./checkpoints/pretrain-${now:%Y-%m-%d-%H-%M-%S}
+
+  use_monomer_data: true
+  use_complex_data: true
+  max_debug_batches: 50
+
+model:
+  hidden_dim: 128
+  ipa_dim: 128
+  ipa_pairwise_dim: 128
+  dropout: 0.2
+  k_neighbors: 32
+
+  ipa_heads: 4
+  ipa_depth: 6
+  ipa_qk_points: 4
+  ipa_v_points: 8
+
+  # Optional: path to an existing checkpoint.
+  load_weights: null
+
+pretraining:
+  mask_rate: 0.9
+
+runtime:
+  debug: false
+  debug_max_files: 50
